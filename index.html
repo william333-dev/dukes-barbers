@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dukes Barbers — Barber, Park Ave, Deal | Book Online</title>
+<meta name="description" content="Dukes Barbers — Park Ave, Deal. Smart, traditional barbering. Book your chair online in seconds or call 01304 379925." />
+<meta name="theme-color" content="#15100f" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#ffffff; --paper-2:#f5f3f4; --ink:#15110f; --dark:#15100f;
+    --accent:#8a2640; --accent-deep:#6e1d33; --gold:#c8a24a;
+    --grey:#6b7178; --line:#e3e6ea;
+    --shadow:0 24px 54px -28px rgba(0,0,0,.5); --shadow-sm:0 14px 32px -20px rgba(0,0,0,.4);
+    --head:'Oswald',system-ui,sans-serif; --body:'Inter',system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.64;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,h4{font-family:var(--head);line-height:1.05;color:var(--ink);font-weight:700;letter-spacing:.01em;text-transform:uppercase}
+  p{color:var(--grey)}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{width:min(1160px,92vw);margin:0 auto}
+  .eyebrow{font-family:var(--head);font-weight:600;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+
+  .btn{display:inline-flex;align-items:center;gap:.6em;justify-content:center;font-family:var(--head);font-weight:600;font-size:1rem;letter-spacing:.05em;text-transform:uppercase;padding:.95em 1.9em;border-radius:6px;cursor:pointer;border:2px solid transparent;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s,color .3s}
+  .btn svg{width:19px;height:19px}
+  .btn-accent{background:var(--accent);color:#fff;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+  .btn-accent:hover{background:var(--accent-deep);transform:translateY(-3px)}
+  .btn-dark{background:var(--dark);color:#fff}
+  .btn-dark:hover{transform:translateY(-3px);opacity:.92}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+  .btn-ghost:hover{background:rgba(255,255,255,.12);border-color:#fff;transform:translateY(-3px)}
+
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand .mk{width:46px;height:46px;border-radius:8px;flex:0 0 auto;background:var(--dark);display:grid;place-items:center;color:var(--accent);border:2px solid var(--accent);transition:transform .4s}
+  .brand:hover .mk{transform:rotate(-6deg)}
+  .brand .mk svg{width:24px;height:24px}
+  .brand .txt{display:flex;flex-direction:column;line-height:1.04}
+  .brand .n{font-family:var(--head);font-weight:700;font-size:1.12rem;color:var(--ink);text-transform:uppercase;letter-spacing:.02em}
+  .brand small{font-family:var(--head);font-weight:500;font-size:.56rem;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;margin-top:2px}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:70;padding:15px 0;transition:.35s}
+  header.solid{background:color-mix(in srgb,var(--paper) 96%,transparent);backdrop-filter:blur(10px);box-shadow:0 2px 14px -6px rgba(0,0,0,.3);padding:9px 0}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:22px}
+  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links a{font-family:var(--head);font-weight:500;font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);position:relative;transition:.3s}
+  .nav-links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:2px;background:var(--accent);transition:width .3s}
+  .nav-links a:not(.btn):hover::after{width:100%}
+  .nav-links .btn{padding:.55em 1.2em;font-size:.88rem}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:6px}
+  .burger span{width:26px;height:2px;background:var(--ink);transition:.3s}
+
+  .hero{position:relative;min-height:94svh;display:flex;align-items:center;padding:120px 0 70px;overflow:hidden;background:var(--dark)}
+  .hero-bg{position:absolute;inset:0;z-index:0}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(.2)}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,color-mix(in srgb,var(--dark) 95%,transparent) 0%,color-mix(in srgb,var(--dark) 88%,transparent) 44%,color-mix(in srgb,var(--dark) 55%,transparent) 76%,color-mix(in srgb,var(--dark) 30%,transparent) 100%)}
+  .hero .wrap{position:relative;z-index:2}
+  .hero-inner{max-width:720px}
+  .hero h1{color:#fff;font-size:clamp(2.7rem,6.6vw,5rem);font-weight:700;letter-spacing:.01em;margin:14px 0 0}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero .sub{font-family:var(--body);font-weight:400;color:#dfe3e8;font-size:clamp(1.02rem,1.9vw,1.25rem);margin-top:18px;max-width:54ch}
+  .hero .hero-hook{margin-top:16px;font-family:var(--head);font-weight:600;letter-spacing:.02em;color:var(--accent);font-size:1.02rem}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+  .hero-trust{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:34px}
+  .hero-trust .pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:500;font-size:.86rem;letter-spacing:.03em;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:.45em 1em;border-radius:50px}
+
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  .hero-inner>*{opacity:0;animation:rise .85s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero-inner>*:nth-child(1){animation-delay:.1s}.hero-inner>*:nth-child(2){animation-delay:.22s}
+  .hero-inner>*:nth-child(3){animation-delay:.34s}.hero-inner>*:nth-child(4){animation-delay:.46s}
+  .hero-inner>*:nth-child(5){animation-delay:.58s}.hero-inner>*:nth-child(6){animation-delay:.7s}
+  .fade{opacity:0;transform:translateY(28px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1)}
+  .fade.in{opacity:1;transform:none}
+
+  .pad{padding:clamp(72px,9vw,120px) 0}
+  .shead{max-width:680px;margin-bottom:clamp(38px,5vw,58px)}
+  .shead.center{margin-inline:auto;text-align:center}
+  .shead h2{font-size:clamp(2.1rem,4.8vw,3.4rem)}
+  .shead h2 em{font-style:normal;color:var(--accent)}
+  .shead p{margin-top:14px;font-size:1.06rem;max-width:60ch}
+  .shead.center p{margin-inline:auto}
+
+  .about{background:var(--paper)}
+  .about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(34px,6vw,76px);align-items:center}
+  .about-photo{position:relative}
+  .about-photo .main{border-radius:12px;overflow:hidden;aspect-ratio:5/4;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .about-photo .main img{width:100%;height:100%;object-fit:cover}
+  .about-photo .stat{position:absolute;left:-16px;bottom:-18px;background:var(--accent);color:#fff;border-radius:12px;padding:16px 22px;box-shadow:var(--shadow-sm);text-align:center;border:3px solid var(--paper)}
+  .about-photo .stat b{font-family:var(--head);font-weight:700;font-size:1.5rem;line-height:1;display:block}
+  .about-photo .stat small{font-family:var(--head);font-weight:500;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase}
+  .about-text h2{font-size:clamp(2.1rem,4.6vw,3.2rem);margin-bottom:10px}
+  .about-text h2 em{font-style:normal;color:var(--accent)}
+  .about-text p+p{margin-top:14px}
+  .why{list-style:none;display:grid;gap:13px;margin-top:24px}
+  .why li{display:flex;gap:13px;align-items:center}
+  .why li .tick{flex:0 0 auto;width:28px;height:28px;border-radius:7px;background:var(--dark);color:var(--accent);display:grid;place-items:center}
+  .why li b{font-family:var(--head);font-weight:600;color:var(--ink);letter-spacing:.02em;text-transform:uppercase;font-size:.98rem}
+
+  .services{background:var(--paper-2)}
+  .svc-wrap{max-width:760px;margin:0 auto}
+  .s-item{display:flex;align-items:baseline;gap:.5rem;padding:14px 0;border-bottom:1px solid var(--line)}
+  .s-item:last-child{border-bottom:0}
+  .s-item .nm{font-family:var(--head);font-weight:600;color:var(--ink);font-size:1.12rem;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+  .s-item .ds{display:block;font-family:var(--body);font-size:.86rem;color:var(--grey);font-style:italic;font-weight:400;letter-spacing:0;text-transform:none;margin-top:2px;white-space:normal}
+  .s-item .lead{flex:1 1 auto;border-bottom:2px dotted var(--line);transform:translateY(-5px);min-width:18px}
+  .s-item .pr{font-family:var(--head);font-weight:700;color:var(--accent);font-size:1.18rem;white-space:nowrap}
+  .s-item .l{flex:1 1 auto;min-width:0}
+  .menu-note{text-align:center;margin-top:28px;font-size:.9rem;color:var(--grey);font-style:italic}
+
+  .book{background:var(--dark);color:#fff;position:relative;overflow:hidden}
+  .book::before{content:"";position:absolute;right:-150px;top:-110px;width:460px;height:460px;border-radius:50%;border:42px solid rgba(255,255,255,.06)}
+  .book .wrap{position:relative;z-index:2}
+  .book .shead h2{color:#fff}.book .shead h2 em{color:var(--accent)}.book .shead p{color:rgba(255,255,255,.8)}
+  .book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,56px);align-items:start}
+  .book-aside .point{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+  .book-aside .point:last-child{border-bottom:0}
+  .book-aside .point svg{flex:0 0 auto;width:22px;height:22px;color:var(--accent);margin-top:3px}
+  .book-aside .point b{font-family:var(--head);font-weight:600;color:#fff;display:block;font-size:1.05rem;letter-spacing:.02em;text-transform:uppercase}
+  .book-aside .point span{font-size:.9rem;color:rgba(255,255,255,.74)}
+  .form-card{background:var(--paper);border-radius:14px;padding:clamp(24px,4vw,38px);box-shadow:var(--shadow);color:var(--ink)}
+  .form-card h3{color:var(--ink);font-size:1.6rem;margin-bottom:4px}
+  .form-card .fl{font-size:.92rem;color:var(--grey);margin-bottom:20px}
+  .field{margin-bottom:15px}
+  .field label{display:block;font-family:var(--head);font-weight:500;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin-bottom:7px}
+  .field input,.field select{width:100%;font-family:var(--body);font-size:1rem;color:var(--ink);background:var(--paper-2);border:1px solid var(--line);border-radius:8px;padding:.85em 1em;transition:.25s}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--accent);background:var(--paper);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .form-card .btn{width:100%;margin-top:6px}
+  .form-card .micro{font-size:.74rem;color:var(--grey);text-align:center;margin-top:13px}
+  .confirm{display:none;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:24px;text-align:center}
+  .confirm.show{display:block}
+  .confirm .ok{width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;margin:0 auto 14px}
+  .confirm h4{font-family:var(--head);font-weight:700;font-size:1.3rem;color:var(--ink);margin-bottom:8px}
+  .confirm .sum{text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:14px 16px;font-size:.92rem;color:var(--ink);margin:0 0 18px}
+  .confirm .sum b{color:var(--ink)}
+  .noph{background:var(--paper);border:1px dashed var(--accent);border-radius:9px;padding:16px;font-size:.92rem;color:var(--ink)}
+
+  .reviews{background:var(--paper)}
+  .rev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:880px;margin:0 auto}
+  .rev-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:30px 28px;display:flex;flex-direction:column;gap:13px;box-shadow:var(--shadow-sm);transition:transform .4s}
+  .rev-card:hover{transform:translateY(-5px)}
+  .rev-card .stars{color:var(--gold);letter-spacing:.1em}
+  .rev-card p{color:var(--ink);font-size:1.06rem;line-height:1.5}
+  .rev-card .who{font-family:var(--head);font-weight:600;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin-top:auto}
+  .rev-ph{max-width:620px;margin:0 auto;text-align:center;border:2px dashed var(--line);border-radius:14px;padding:40px 28px;color:var(--grey)}
+  .rev-ph svg{width:42px;height:42px;color:var(--accent);margin:0 auto 14px}
+  .rev-ph p{color:var(--grey);font-size:1rem}
+  .rev-prompt{max-width:620px;margin:0 auto;text-align:center;background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:36px 28px;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .rev-prompt svg{width:40px;height:40px;color:var(--gold)}
+  .rev-prompt b{font-family:var(--head);font-weight:700;font-size:1.2rem;color:var(--ink);text-transform:uppercase}
+  .rev-prompt span{color:var(--grey)}
+  .rev-prompt .btn{margin-top:8px}
+
+  .hours{background:var(--paper-2)}
+  .hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,56px);align-items:center}
+  .hours-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .hours-card .row{display:flex;justify-content:space-between;padding:15px 24px;border-bottom:1px solid var(--line);font-family:var(--head);font-weight:500;letter-spacing:.02em}
+  .hours-card .row:last-child{border-bottom:0}
+  .hours-card .row.today{background:var(--dark);color:#fff}
+  .hours-card .row .d{color:var(--ink)}.hours-card .row.today .d{color:#fff}
+  .hours-card .row .h{color:var(--grey)}.hours-card .row.today .h{color:var(--accent)}
+  .hours-card .row.closed .h{color:var(--accent)}
+
+  .contact{background:var(--dark);color:#fff;position:relative;overflow:hidden}
+  .contact::before{content:"";position:absolute;left:-150px;bottom:-150px;width:440px;height:440px;border-radius:50%;border:42px solid rgba(255,255,255,.05)}
+  .contact .wrap{position:relative;z-index:2}
+  .contact .shead h2{color:#fff}.contact .shead h2 em{color:var(--accent)}.contact .shead p{color:rgba(255,255,255,.8)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,56px);align-items:start}
+  .c-row{display:flex;gap:14px;align-items:center;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+  .c-row .ic{flex:0 0 auto;width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.1);display:grid;place-items:center;color:var(--accent)}
+  .c-row .lab{font-family:var(--head);font-weight:500;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:2px}
+  .c-row a,.c-row .v{color:#fff;font-size:1.02rem;font-weight:500}
+  .c-row a:hover{color:var(--accent)}
+  .c-extra{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+  .c-extra a{display:inline-flex;align-items:center;gap:9px;font-family:var(--head);font-weight:500;font-size:.88rem;border:1px solid rgba(255,255,255,.26);border-radius:50px;padding:.7em 1.2em;color:#fff;transition:.3s}
+  .c-extra a:hover{background:rgba(255,255,255,.1);border-color:#fff}
+  .map{border-radius:14px;overflow:hidden;border:3px solid rgba(255,255,255,.14);min-height:340px;height:100%;position:relative}
+  .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+  .callbar{position:fixed;left:0;right:0;bottom:0;z-index:80;display:none;background:var(--accent);box-shadow:0 -6px 22px -8px rgba(0,0,0,.4)}
+  .callbar a{display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;font-family:var(--head);font-weight:600;font-size:1.08rem;letter-spacing:.04em;text-transform:uppercase;padding:15px}
+  .callbar a svg{width:21px;height:21px}
+
+  footer{background:var(--dark);color:rgba(255,255,255,.62);padding:54px 0 38px;border-top:1px solid rgba(255,255,255,.08)}
+  footer .ftop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.12)}
+  footer .brand .n{color:#fff}
+  footer .fnav{display:flex;flex-wrap:wrap;gap:8px 22px}
+  footer .fnav a{font-family:var(--head);font-weight:500;font-size:.9rem;letter-spacing:.03em;text-transform:uppercase;color:rgba(255,255,255,.72);transition:.3s}
+  footer .fnav a:hover{color:#fff}
+  footer .fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:22px}
+  footer small{font-size:.8rem;color:rgba(255,255,255,.5)}
+  footer .by{color:var(--accent)}
+
+  @media(max-width:980px){
+    .about-grid,.book-grid,.hours-grid,.contact-grid{grid-template-columns:1fr;gap:46px}
+    .about-photo{max-width:480px}
+    .rev-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:720px){
+    .nav-links{display:none}
+    .nav-links.open{display:flex;position:absolute;top:100%;left:4vw;right:4vw;flex-direction:column;align-items:flex-start;gap:18px;background:var(--paper);border-radius:12px;padding:24px;box-shadow:var(--shadow)}
+    .nav-links.open .btn{width:100%}
+    .burger{display:flex}
+    header.menu-open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    header.menu-open .burger span:nth-child(2){opacity:0}
+    header.menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    .callbar{display:block}body{padding-bottom:58px}
+    .field-row{grid-template-columns:1fr}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header id="header">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="Dukes Barbers home">
+      <span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3v7a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V3M8 3v4M16 3v4M12 13v8M9 21h6"/></svg></span>
+      <span class="txt"><span class="n">Dukes Barbers</span><small>Park Ave, Deal</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Find Us</a>
+      <a href="#book" class="btn btn-accent">Book online</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <!-- PHOTO TO SWAP: hero — the shop / a fresh fade -->
+  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1500&q=80&auto=format&fit=crop" alt="Barbershop" onerror="this.style.display='none'" /></div>
+  <div class="wrap">
+    <div class="hero-inner">
+      <span class="eyebrow">Park Avenue, Deal · Traditional Turkish Barbering</span>
+      <h1>A cut fit <em>for a Duke.</em></h1>
+      <p class="sub">Skin fades, beard trims, head shaves and the traditional hot-towel shave — smart, traditional barbering. Reserve your chair online.</p>
+      <div class="hero-cta">
+        <a href="#book" class="btn btn-accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v4M16 2v4M3 9h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg> Book online</a>
+        <a href="tel:+441304379925" class="btn btn-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg> Call 01304 379925</a>
+      </div>
+      <div class="hero-trust">
+        <span class="pill">Top-rated locally</span>
+        <span class="pill">Online booking</span>
+        <span class="pill">Walk-ins welcome</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about pad" id="about">
+  <div class="wrap about-grid">
+    <div class="about-photo fade">
+      <!-- PHOTO TO SWAP: the shop / the barber at work -->
+      <div class="main"><img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=900&q=80&auto=format&fit=crop" alt="Dukes Barbers barbershop" onerror="this.src='https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=900&q=80&auto=format&fit=crop'" /></div>
+      <div class="stat"><b>✂</b><small>Walk in<br>fresh out</small></div>
+    </div>
+    <div class="about-text fade">
+      <span class="eyebrow">The shop</span>
+      <h2>Smart, traditional barbering.</h2>
+      <p>Dukes brings classic Turkish barbering to Park Avenue — sharp skin fades, clean beard trims, head shaves and the time-honoured hot-towel shave, all delivered with care in a smart, welcoming shop.</p>
+      <ul class="why">
+        <li><span class="tick"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 13 4 4L19 7"/></svg></span><b>Skin fades &amp; beard trims</b></li>
+        <li><span class="tick"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 13 4 4L19 7"/></svg></span><b>Head shave &amp; hot-towel shave</b></li>
+        <li><span class="tick"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 13 4 4L19 7"/></svg></span><b>Traditional &amp; smart</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<!-- PRICES TO CONFIRM: sample barber prices — swap real numbers before launch -->
+<section class="services pad" id="services">
+  <div class="wrap">
+    <div class="shead center fade"><span class="eyebrow">The list</span><h2>Services &amp; <em>prices</em>.</h2><p>Everything in the chair. Not sure what you want? Just ask — we’ll sort you out.</p></div>
+    <div class="svc-wrap fade">
+      <div class="s-item"><span class="l"><span class="nm">Skin Fade</span></span><span class="lead"></span><span class="pr">£16</span></div>
+      <div class="s-item"><span class="nm">Haircut</span><span class="lead"></span><span class="pr">£14</span></div>
+      <div class="s-item"><span class="nm">Cut & Beard</span><span class="lead"></span><span class="pr">£22</span></div>
+      <div class="s-item"><span class="l"><span class="nm">Hot-Towel Cut-Throat Shave</span><span class="ds">the traditional wet shave</span></span><span class="lead"></span><span class="pr">£18</span></div>
+      <div class="s-item"><span class="nm">Beard Trim & Shape</span><span class="lead"></span><span class="pr">£9</span></div>
+      <div class="s-item"><span class="nm">Head Shave</span><span class="lead"></span><span class="pr">£12</span></div>
+    </div>
+    <p class="menu-note">Sample prices — final prices set with you.</p>
+  </div>
+</section>
+
+<!-- ============ BOOK (KEY CTA) ============ -->
+<section class="book pad" id="book">
+  <div class="wrap">
+    <div class="shead center fade"><span class="eyebrow">Booking</span><h2>Book your <em>chair</em>.</h2><p>No more waiting on hold — request your slot online and we’ll confirm.</p></div>
+    <div class="book-grid">
+      <div class="book-aside fade">
+        <div class="point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v4M16 2v4M3 9h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg><div><b>Request any time</b><span>Day or night — pick a service and a time that suits.</span></div></div>
+        <div class="point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h18M3 12h18M3 19h12"/></svg><div><b>Tell us what you’re after</b><span>Fade, beard, the full works — and your preferred slot.</span></div></div>
+        <div class="point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 13 4 4L19 7"/></svg><div><b>We confirm with you</b><span>A quick call or text back to lock it in.</span></div></div>
+      </div>
+      <div class="fade">
+        <form class="form-card" id="bookForm" novalidate>
+          <h3>Request your slot</h3>
+          <p class="fl">We’ll come back to you to confirm.</p>
+          <div class="field-row">
+            <div class="field"><label for="bf-name">Name</label><input id="bf-name" name="name" type="text" autocomplete="name" required placeholder="Your name" /></div>
+            <div class="field"><label for="bf-phone">Phone</label><input id="bf-phone" name="phone" type="tel" autocomplete="tel" required placeholder="07…" /></div>
+          </div>
+          <div class="field"><label for="bf-service">Service</label>
+            <select id="bf-service" name="service" required>
+              <option value="" disabled selected>Choose…</option>
+              <option>Skin fade</option><option>Haircut</option><option>Cut &amp; beard</option>
+              <option>Beard trim</option><option>Kids’ cut</option><option>Other / not sure</option>
+            </select>
+          </div>
+          <div class="field"><label for="bf-time">Preferred day / time</label><input id="bf-time" name="time" type="text" placeholder="e.g. Sat morning" /></div>
+          <button class="btn btn-accent" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v4M16 2v4M3 9h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg> Send booking request</button>
+          <p class="micro">Demo booking form — in your live site this lands straight with the shop. No details stored here.</p>
+        </form>
+        <div class="form-card confirm" id="confirm">
+          <div class="ok"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 13 4 4L19 7"/></svg></div>
+          <h4>Request ready</h4>
+          <div class="sum" id="sum"></div>
+          <a href="tel:+441304379925" class="btn btn-accent" style="width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg> Call to confirm · 01304 379925</a>
+          <p class="micro" style="margin-top:14px"><a href="#book" id="editAgain" style="color:var(--accent)">Edit my request</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS PLACEHOLDER — couldn't verify quotes; drop real Google reviews in here -->
+<section class="reviews pad" id="reviews">
+  <div class="wrap">
+    <div class="shead center fade"><span class="eyebrow">Reviews</span><h2>Loved by <em>locals</em>.</h2></div>
+    <div class="rev-ph fade">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m12 3 2.9 6 6.1.5-4.6 4 1.4 6L12 16.8 6.2 19.5l1.4-6L3 9.5 9.1 9 12 3Z"/></svg>
+      <p><b>Real customer reviews go here.</b><br>We’ll drop in a few of your best Google reviews once we go live.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOURS ============ -->
+<section class="hours pad" id="hours">
+  <div class="wrap hours-grid">
+    <div class="fade">
+      <span class="eyebrow">Opening hours</span>
+      <h2>When the <em>chair’s open</em>.</h2>
+      <p>Find us in Park Ave, Deal. Book online any time, or walk in during opening hours.</p>
+      <a href="#book" class="btn btn-accent" style="margin-top:8px">Book online</a>
+    </div>
+    <!-- HOURS TO CONFIRM -->
+    <div class="hours-card fade" id="hoursCard">
+      <div class="row" data-day="1"><span class="d">Monday</span><span class="h">9:00am – 6:00pm</span></div>
+      <div class="row" data-day="2"><span class="d">Tuesday</span><span class="h">9:00am – 6:00pm</span></div>
+      <div class="row" data-day="3"><span class="d">Wednesday</span><span class="h">9:00am – 6:00pm</span></div>
+      <div class="row" data-day="4"><span class="d">Thursday</span><span class="h">9:00am – 7:00pm</span></div>
+      <div class="row" data-day="5"><span class="d">Friday</span><span class="h">9:00am – 7:00pm</span></div>
+      <div class="row" data-day="6"><span class="d">Saturday</span><span class="h">8:30am – 5:00pm</span></div>
+      <div class="row closed" data-day="0"><span class="d">Sunday</span><span class="h">Closed</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact pad" id="contact">
+  <div class="wrap">
+    <div class="shead center fade"><span class="eyebrow">Find us</span><h2>Drop <em>in</em>.</h2><p>Park Ave, Deal — book ahead or just walk in.</p></div>
+    <div class="contact-grid">
+      <div class="fade">
+        <div class="c-row"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span><div><div class="lab">Call</div><a href="tel:+441304379925">01304 379925</a></div></div>
+        <div class="c-row"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-5.7 7-11a7 7 0 0 0-14 0c0 5.3 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><div class="lab">Find us</div><span class="v">12 Park Ave, Deal, CT14 9AL</span></div></div>
+        <div class="c-row"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><div class="lab">Hours</div><span class="v">See opening hours above · walk-ins welcome</span></div></div>
+        <div class="c-extra">
+          <a href="https://www.google.com/maps?q=12+Park+Avenue%2C+Deal+CT14+9AL%2C+UK" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s7-5.7 7-11a7 7 0 0 0-14 0c0 5.3 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg> Directions</a>
+          <a href="https://www.facebook.com/DukesBarbersdealkent" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg> Facebook</a>
+          <a href="https://www.instagram.com/dukes_barber" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> @dukes_barber</a>
+        </div>
+      </div>
+      <div class="map fade">
+        <iframe title="Dukes Barbers location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=12+Park+Avenue%2C+Deal+CT14+9AL%2C+UK&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="ftop">
+      <a href="#top" class="brand" aria-label="Dukes Barbers">
+        <span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3v7a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V3M8 3v4M16 3v4M12 13v8M9 21h6"/></svg></span>
+        <span class="txt"><span class="n">Dukes Barbers</span><small style="color:rgba(255,255,255,.55)">Park Ave, Deal</small></span>
+      </a>
+      <nav class="fnav"><a href="#about">About</a><a href="#services">Services</a><a href="#book">Book</a><a href="#hours">Hours</a><a href="#contact">Find Us</a></nav>
+    </div>
+    <div class="fbot">
+      <small>12 Park Ave, Deal, CT14 9AL · 01304 379925</small>
+      <small>© <span id="yr"></span> Dukes Barbers</small>
+      <small class="by">Website by Websites By Will</small>
+    </div>
+  </div>
+</footer>
+
+<div class="callbar"><a href="#book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 2v4M16 2v4M3 9h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg><span>Book your chair</span></a></div>
+
+<script>
+(function(){
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  var header = document.getElementById('header');
+  function onScroll(){ header.classList.toggle('solid', window.scrollY > 30); }
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+  var burger = document.getElementById('burger'), nav = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){ var o = nav.classList.toggle('open'); header.classList.toggle('menu-open', o); burger.setAttribute('aria-expanded', o); });
+  nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ nav.classList.remove('open'); header.classList.remove('menu-open'); }); });
+  var today = new Date().getDay();
+  var row = document.querySelector('#hoursCard .row[data-day="'+today+'"]'); if(row) row.classList.add('today');
+  var form = document.getElementById('bookForm'), confirm = document.getElementById('confirm'), sum = document.getElementById('sum');
+  function esc(s){ return (s||'').replace(/[<>&]/g, function(m){ return {'<':'&lt;','>':'&gt;','&':'&amp;'}[m]; }); }
+  form.addEventListener('submit', function(e){
+    e.preventDefault(); if(!form.checkValidity()){ form.reportValidity(); return; }
+    var d = { Name:form.name.value.trim(), Phone:form.phone.value.trim(), Service:form.service.value, 'Preferred':form.time.value.trim()||'Flexible' };
+    var html=''; for(var k in d){ if(d[k]) html += '<div style="margin-bottom:4px"><b>'+k+':</b> '+esc(d[k])+'</div>'; }
+    sum.innerHTML = html; form.style.display='none'; confirm.classList.add('show'); confirm.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  document.getElementById('editAgain').addEventListener('click', function(e){ e.preventDefault(); confirm.classList.remove('show'); form.style.display=''; form.scrollIntoView({behavior:'smooth',block:'center'}); });
+  var io = new IntersectionObserver(function(en){ en.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.fade').forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
